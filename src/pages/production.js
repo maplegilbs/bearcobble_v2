@@ -34,7 +34,7 @@ function adjustDateForIOS(date) {
     let day = date.slice(8, 10)
     let hours = date.slice(11, 13)
     let minutes = date.slice(14, 16)
-    // console.log(`${year}, ${monthIndex}, ${day}, ${hours}, ${minutes}`)
+    console.log(`${year}, ${monthIndex}, ${day}, ${hours}, ${minutes}`)
     return {
         year,
         monthIndex,

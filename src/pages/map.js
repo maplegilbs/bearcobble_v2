@@ -1,6 +1,9 @@
+
 //Libraries
 import { GoogleMap, useJsApiLoader, KmlLayer } from "@react-google-maps/api";
 import { useCallback, useState } from "react";
+//Components
+import GeoJSONLayer from '@/components/geo_json_layers'
 //Styles
 import map_styles from '@/styles/map_page_styles.module.scss'
 
@@ -92,38 +95,33 @@ export default function Woods_Map({ apiKey }) {
                     controlSize: 30
                 }}
             >
-                <KmlLayer
-                    url='https://sapmappers.com/sensors/bearcobble/KML/ConductorsA.kml'
-                    options={{ preserveViewport: true }}
+
+                <GeoJSONLayer
+                    url='https://sapmappers.com/sensors/bearcobble/GEOJSON/Conductors_20261204.json'
                 />
-                <KmlLayer
-                    url='https://sapmappers.com/sensors/bearcobble/KML/Roads4.kml'
-                    options={{ preserveViewport: true }}
+                <GeoJSONLayer
+                    url='https://sapmappers.com/sensors/bearcobble/GEOJSON/Roads_20261204.json'
                 />
-                <KmlLayer
-                    url='https://sapmappers.com/sensors/bearcobble/KML/Driveway.kml'
-                    options={{ preserveViewport: true }}
+                <GeoJSONLayer
+                    url='https://sapmappers.com/sensors/bearcobble/GEOJSON/Driveway_20261204.json'
                 />
-                <KmlLayer
-                    url='https://sapmappers.com/sensors/bearcobble/KML/Section1.kml'
-                    options={{ preserveViewport: true }}
+                <GeoJSONLayer
+                    url='https://sapmappers.com/sensors/bearcobble/GEOJSON/Section1_20261204.json'
                 />
-                <KmlLayer
-                    url='https://sapmappers.com/sensors/bearcobble/KML/Section2a.kml'
-                    options={{ preserveViewport: true }}
+                <GeoJSONLayer
+                    url='https://sapmappers.com/sensors/bearcobble/GEOJSON/Section2_20261204.json'
                 />
-                <KmlLayer
-                    url='https://sapmappers.com/sensors/bearcobble/KML/Section3a.kml'
-                    options={{ preserveViewport: true }}
+                <GeoJSONLayer
+                    url='https://sapmappers.com/sensors/bearcobble/GEOJSON/Section3_20261204.json'
                 />
-                <KmlLayer
-                    url='https://sapmappers.com/sensors/bearcobble/KML/Section4.kml'
-                    options={{ preserveViewport: true }}
+                <GeoJSONLayer
+                    url='https://sapmappers.com/sensors/bearcobble/GEOJSON/Section4_20261204.json'
                 />
-                <KmlLayer
-                    url='https://sapmappers.com/sensors/bearcobble/KML/Section5.kml'
-                    options={{ preserveViewport: true }}
+                <GeoJSONLayer
+                    url='https://sapmappers.com/sensors/bearcobble/GEOJSON/Section5_20261204.json'
                 />
+
+
                 <button className={map_styles.zoom_to_me} onClick={locate}>Zoom To Me</button>
             </GoogleMap>
         </div>
