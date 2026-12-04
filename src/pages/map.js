@@ -1,7 +1,7 @@
 
 //Libraries
-import { GoogleMap, useJsApiLoader, KmlLayer } from "@react-google-maps/api";
-import { useCallback, useState } from "react";
+import { GoogleMap, useJsApiLoader, KmlLayer, useGoogleMap } from "@react-google-maps/api";
+import { useCallback, useEffect, useState } from "react";
 //Components
 import GeoJSONLayer from '@/components/geo_json_layers'
 //Styles
@@ -9,6 +9,33 @@ import map_styles from '@/styles/map_page_styles.module.scss'
 
 export async function getServerSideProps() {
     return ({ props: { apiKey: process.env.GOOGLE_MAPS_API } })
+}
+
+function GeoJSONInteractions() {
+    const map = useGoogleMap();
+
+    useEffect(() => {
+        if (!map) return;
+        const infoWindow = new google.maps.InfoWindow();
+
+        const listener = map.data.addListener('click', (event) => {
+            const name = event.feature.getProperty('name');
+            const content = document.createElement('div');
+            content.textContent = name || "Try again";
+
+            infoWindow.setContent(content)
+            infoWindow.setPosition(event.latLng)
+            infoWindow.open(map)
+        });
+
+        return () => {
+            listener.remove();
+            infoWindow.close();
+        };
+
+    }, [map])
+
+    return null
 }
 
 export default function Woods_Map({ apiKey }) {
@@ -92,8 +119,14 @@ export default function Woods_Map({ apiKey }) {
                 options={{
                     mapTypeId: 'terrain',
                     mapTypeControl: true,
-                    controlSize: 30
+                    controlSize: 30,
+                    styles: [{
+                        featureType: "poi",
+                        elementType: "labels", // Use "all" to hide park/campus polygons too
+                        stylers: [{ visibility: "off" }],
+                    }]
                 }}
+
             >
 
                 <GeoJSONLayer
@@ -123,6 +156,8 @@ export default function Woods_Map({ apiKey }) {
 
 
                 <button className={map_styles.zoom_to_me} onClick={locate}>Zoom To Me</button>
+
+                <GeoJSONInteractions />
             </GoogleMap>
         </div>
     ) : <></>
