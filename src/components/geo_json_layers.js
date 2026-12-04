@@ -22,6 +22,14 @@ function GeoJSONLayer({ url }) {
                 const data = await response.json();
                 if (!cancelled) {
                     addedFeatures = map.data.addGeoJson(data);
+                    map.data.setStyle((feature) => {
+                        return {
+                            strokeColor: feature.getProperty('stroke'),
+                            strokeWeight: 1,
+                            strokeOpacity: 1,
+                            fillOpacity: 0
+                        }
+                    })
                 }
             }
             catch (error) {
@@ -32,9 +40,10 @@ function GeoJSONLayer({ url }) {
 
         loadGeoJSON();
 
-        return () => { 
+        return () => {
             cancelled = true;
-            addedFeatures.forEach(feature => map.data.remove(feature)) }
+            addedFeatures.forEach(feature => map.data.remove(feature))
+        }
     }, [map, url])
 
     return null;
