@@ -25,7 +25,7 @@ function GeoJSONLayer({ url }) {
                     map.data.setStyle((feature) => {
                         return {
                             strokeColor: feature.getProperty('stroke'),
-                            strokeWeight: 1,
+                            strokeWeight: feature.getProperty('stroke-width') < 1 ? 1.5 : 3,
                             strokeOpacity: 1,
                             fillOpacity: 0
                         }
